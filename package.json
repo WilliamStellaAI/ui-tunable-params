@@ -1,0 +1,34 @@
+{
+  "name": "ui-tunable-params",
+  "version": "0.1.0",
+  "description": "Install UI tunable-params rule into Cursor, Codex, Trae, CodeBuddy/WorkBuddy",
+  "type": "module",
+  "bin": {
+    "ui-tunable-params": "./cli/install.mjs"
+  },
+  "files": [
+    "cli/",
+    "rules/",
+    "install/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WilliamStellaAI/ui-tunable-params.git"
+  },
+  "keywords": [
+    "cursor",
+    "codex",
+    "trae",
+    "codebuddy",
+    "workbuddy",
+    "agent-rules",
+    "ui",
+    "stylesheet"
+  ]
+}
