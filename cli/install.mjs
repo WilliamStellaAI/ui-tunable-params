@@ -19,26 +19,26 @@ const MARKER_START = '<!-- ui-tunable-params:start -->';
 const MARKER_END = '<!-- ui-tunable-params:end -->';
 
 function printHelp() {
-  console.log(`ui-tunable-params — 安装：1 条 UI 可调参数 rule
+  console.log(`ui-tunable-params — 安装：1 条 UI 可调参数 rule（默认项目级）
 
 用法:
-  npx ui-tunable-params --tool <name> [--scope user|project] [--project <path>] [--dry-run] [--force]
+  npx ui-tunable-params --tool <name> [--scope project|user] [--project <path>] [--dry-run] [--force]
 
 工具:
-  cursor       Cursor（~/.cursor 或项目 .cursor）
-  codex        Codex（AGENTS.md 标记块）
-  trae         Trae（~/.trae 或项目 .trae）
-  codebuddy    CodeBuddy（~/.codebuddy 或项目 .codebuddy）
-  workbuddy    WorkBuddy（~/.workbuddy 或项目 .workbuddy）
+  cursor       Cursor（项目 .cursor 或 ~/.cursor）
+  codex        Codex（项目 AGENTS.md 或用户级）
+  trae         Trae（项目 .trae 或 ~/.trae）
+  codebuddy    CodeBuddy（项目 .codebuddy 或 ~/.codebuddy）
+  workbuddy    WorkBuddy（项目 .workbuddy 或 ~/.workbuddy）
   all          对本机已检测到的工具全部安装
 
 范围:
-  user         用户级（默认）
-  project      项目级（默认当前目录，可用 --project）
+  project      项目级（默认；写入 --project 或当前目录）
+  user         用户级（跨仓统一时才用；有 context 税）
 
-示例:
-  npx ui-tunable-params --tool cursor
-  npx ui-tunable-params --tool codex --scope project
+示例（在目标项目根目录执行）:
+  npx ui-tunable-params --tool workbuddy
+  npx ui-tunable-params --tool cursor --project /path/to/app
   npx ui-tunable-params --tool all --dry-run
 `);
 }
@@ -49,7 +49,7 @@ function parseArgs(argv) {
 
   const out = {
     tool: null,
-    scope: 'user',
+    scope: 'project',
     dryRun: false,
     force: false,
     help: false,
@@ -289,6 +289,13 @@ function main() {
 
   console.log(`ui-tunable-params  scope=${args.scope}  dryRun=${opts.dryRun}  force=${opts.force}`);
   console.log(`root=${ROOT}`);
+  if (args.scope === 'project') {
+    console.log(`projectRoot=${opts.projectRoot}`);
+  } else {
+    console.log(
+      '提示: 用户级会让无关会话也背 rule；UI 规则更建议 --scope project（默认）。',
+    );
+  }
   console.log(`tools=${tools.join(', ')}`);
   console.log('');
 
